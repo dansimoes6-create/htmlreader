@@ -115,7 +115,7 @@ const Assets = {
     const p = P();
     for (const a of p.assets.slice()) {
       a.years = (a.years || 0) + 1;
-      if (a.k === 'casa') { a.val = Math.round(a.val * (1 + R.int(-3, 8) / 100)); a.cond = clamp(a.cond - R.int(0, 4)); cash(-Math.round(a.val * .006)); if (a.rented) { cash(Math.round(a.rent * (1 - C().tax))); if (R.ch(.08)) { a.cond = clamp(a.cond - 15); log(`Os inquilinos da minha ${a.t.toLowerCase()} destruíram parte do imóvel.`, 'bad'); } } }
+      if (a.k === 'casa') { a.val = Math.round(a.val * (1 + R.int(-3, 8) / 100)); a.cond = clamp(a.cond - R.int(0, 4)); cash(-Math.round(a.val * .006)); if (a.rented) Landlord.tickHouse(a); }
       else if (a.k === 'carro') { a.val = Math.round(a.val * R.int(82, 92) / 100); a.cond = clamp(a.cond - R.int(3, 10)); cash(-M(400)); if (a.cond <= 0) { p.assets = p.assets.filter(x => x !== a); log(`Meu ${a.t} deu perda total de tão velho.`, 'bad'); continue; } }
       else if (a.k === 'barco' || a.k === 'aviao') { a.val = Math.round(a.val * R.int(88, 96) / 100); cash(-Math.round(a.val * .04)); }
       else if (a.k === 'joia' || a.k === 'reliquia') { a.val = Math.round(a.val * (1 + R.int(-2, 6) / 100)); }

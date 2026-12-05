@@ -43,6 +43,9 @@ function netWorth() {
   const p = P(); let v = p.money - (p.debtStudent || 0);
   for (const a of p.assets) v += (a.val || 0) - (a.loan || 0);
   for (const b of (p.sp.biz || [])) v += (b.val || 0) * (b.own ?? 1);
+  for (const i of (p.inv || [])) v += i.amt || 0;
+  v += (p.prev || 0) - (p.bankLoan?.bal || 0);
+  if (p.sp.zoo) v += p.sp.zoo.val || 0;
   return v;
 }
 
@@ -366,7 +369,7 @@ function continueAs(childId) {
   if (!kid || !kid.alive) return false;
   // herança pelo testamento
   const plan = old.willPlan || Family.defaultWill();
-  const estate = Math.max(0, old.money) + old.assets.reduce((v, a) => v + (a.k === 'casa' ? 0 : 0), 0);
+  const estate = Math.max(0, Math.max(0, old.money) + (old.inv || []).reduce((v, i) => v + i.amt, 0) + (old.prev || 0) - (old.bankLoan?.bal || 0));
   let kidShare = 0;
   for (const [id, pct] of Object.entries(plan)) { const amt = Math.round(estate * pct / 100); if (id === childId) kidShare += amt; else if (N(id)) N(id).money += amt; }
   const tree = s.tree.concat([{ name: `${old.first} ${old.last}`, born: old.born, age: old.age, cause: old.cause, nw: netWorth(), gen: s.gen }]);

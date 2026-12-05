@@ -90,7 +90,7 @@ const Activities = {
   },
   // ---------- noite ----------
   nightlife() {
-    const p = P(); const c = C(); const canDrink = p.age >= c.drink;
+    const p = P(); const c = C(); const canDrink = p.age >= c.drink || (p.fakeId && p.age >= 15);
     return { title: 'Vida noturna', items: [
       { ic: '🪩', t: 'Ir para a balada', fn: () => this.club() },
       { ic: '🍺', t: 'Ir a um bar', sub: canDrink ? '' : `Bebidas só a partir de ${c.drink > 50 ? 'nunca (proibido)' : c.drink + ' anos'}`, fn: async () => {
