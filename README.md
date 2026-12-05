@@ -21,4 +21,4 @@ Você nasce em um de 19 países e vive um ano de cada vez, decidindo o que fazer
 - **Sobrenatural:** vampiros (essência, poderes, caçadores, conselho, transformar outras pessoas) e magia (teste de personalidade, feitiços por nível, familiar, poções, covens do bem e do mal, grimório herdado).
 - **Minijogos:** fuga da prisão (labirinto), assalto a casa, invasão hacker, blackjack, roleta, caça-níquel, corrida de cavalos, pescaria, luta, teste de QI e exames de habilitação.
 - **Eventos:** 142 eventos aleatórios com escolhas (feriados, escola, saúde, família, trabalho, golpes, fama, sobrenatural, terceira idade), eventos próprios da prisão e mensagens do dia a dia que mudam conforme a idade.
-- **Meta:** gerações (continuar como herdeiro), árvore genealógica, cemitério, 26 selos de vida, 48 conquistas, desafios semanais e cofre de desafios, caça às relíquias, máquina do tempo, Modo Criador e tema claro ou escuro.
+- **Meta:** gerações (continuar como herdeiro), árvore genealógica, cemitério, 26 selos de vida, 54 conquistas, desafios semanais e cofre de desafios, caça às relíquias, máquina do tempo, Modo Criador e tema claro ou escuro.
